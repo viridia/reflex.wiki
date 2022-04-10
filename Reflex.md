@@ -12,8 +12,16 @@ Of course, data sources in a game world are not arranged in rows and columns lik
 
 One way to visualize this is to think of the entire game world, and everything in it, as a kind of mathematical equation. This equation is made up of constants (the data provided by the game author), variables (the inputs from the user and the mutable state of the world) and are bound together by operators and functions, which are also part of the game design. The output of this equation is what drives the animation and state of 3D objects presented to the player.
 
-This approach matches closely with our intuitive notions of cause and effect logic - that is, we tend to naturally think in terms of states rather than events:
+This approach matches closely with our intuitive notions of cause and effect logic - that is, for most things we naturally tend to think in terms of *states* rather than *events*:
 
 * *Am I hungry?*
 * *Does this faction hate me?*
 * *How much gold do I have?*
+
+In electronic engineer, this is referred to as "Level-Triggered" logic, as opposed to "Edge-Triggered" - the former term describes a circuit whose output depends on whether its input has a high or low voltage, while the latter represents one that is triggered when the input voltage changes. For most kinds of game logic, we care more about levels than edges.
+
+Reflex also helps handle the complexities around back-tracking. Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to (a) get up from the table they are sitting in, (b) go over to the bartender and buy a drink, (c) go back to their table and sit down, and (d) enjoy their delicious beverage. All is well and good, if everything goes according to plan. But what if a churlish villager bumps into my character and knocks the drink out of my hand? Now step (d) can no longer proceed since my character no longer has a drink - the plan has failed. Instead, we must backtrack back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
+
+Reflex allows you, the game author, to structure goals declaratively - instead of having to write a lot of complex game logic, you can assemble goals out of standard modular units, or you can invent new kinds of goals and actions that form part of the character's decision tree.
+
+Moreover, this decision tree is *reactive* - it uses the same concepts as React.js, except that the tree being created here is not an HTML DOM but a tree of goals and subgoals.
