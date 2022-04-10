@@ -14,6 +14,6 @@ One way to visualize this is to think of the entire game world, and everything i
 
 This approach matches closely with our intuitive notions of cause and effect logic - that is, we tend to naturally think in terms of states rather than events:
 
-* Am I hungry?
-* Does this faction hate me?
-* How much gold do I have?
+* *Am I hungry?*
+* *Does this faction hate me?*
+* *How much gold do I have?*
