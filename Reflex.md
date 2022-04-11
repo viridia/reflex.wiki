@@ -32,7 +32,7 @@ Moreover, this decision tree is *reactive* - it uses the same concepts as React.
 
 ## World-Splitting
 
-Reflex is also designed to work with large virtual worlds, where only a portion of the world is loaded into memory at any given time. As the player moves about the landscape, different 3D models and resources are loaded into the game. This includes the data that defines the game logic for those elements.
+Reflex is also designed to work with large virtual worlds, where only a portion of the world is loaded into memory at any given time. This "world splitting" is similar in concept to the "code splitting" functionality of bundlers like Webpack and Vite. As the player moves about the landscape, different 3D models and resources are loaded into the game. This includes the data that defines the game logic for those elements.
 
 Objects which are far from the current view position are put into a "suspended" state, in which the formulae associated with that object stop reacting to state changes. Later when the object comes into view, reactivity is "resumed" and any formulae are caught up with the most recent state.
 
