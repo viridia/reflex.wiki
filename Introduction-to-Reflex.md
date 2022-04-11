@@ -57,21 +57,4 @@ The name "Reflex" has a three-fold meaning:
 * The name "reflex" also sounds like "reflects", which is appropriate since Reflex also contains a reflection framework.
 * There's a naming pattern whereby large state management frameworks in the React ecosystem begin with the letters "re" - React, Redux, Recoil.
 
-## Layers
-
-* Observables
-* Tracking Contexts
-* Type Descriptors
-
-* Reflection
-* Compiled Formulas
-* Type operations
-
-* Recording Contexts
-* Hooks
-
-* Observable Trees
-
-## Reflex UI
-
-## Reflex React
+Next: [[High-level Architecture]]
