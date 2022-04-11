@@ -6,13 +6,13 @@ Unlike these other packages, however, Reflex isn't intended to be used for gener
 
 ## Reactive formulas
 
-Although the Reflex framework contains many different features and subsystems, it is organized around a single core idea: using "reactive programming" techniques (popularized in frameworks such as React.js) to managing virtual world state.
+Although the Reflex framework contains many different features and subsystems, it is organized around a single core idea: using "reactive programming" techniques (popularized in frameworks such as React.js) to manage the changing state of the virtual world.
 
 A typical game engine uses an "event-based" model of behavior: a game designer or programmer writes code, often in a scripting language, which subscribes to various event sources within the game engine, and then unsubscribes to those events when the code goes out of scope. This approach can seem fairly simple at first, but has a number of disadvantages that get worse as the scale and complexity of the game increases. For one thing, combining the results of multiple event sources requires keeping a lot of state variables around. Also, having to ensure that every subscription to an event source is paired with a corresponding unsubscription means opportunities for bugs and memory leaks.
 
-By contrast, Reflex is based around the idea of *formulas*, which function much like the formulas in a spreadsheet. Imagine a spreadsheet in which cell A1 has a formula that references the value of cells A2 and A3. There's no need to manually subscribe to those cells - the spreadsheet engine simply knows that when the value of cells A2 or A3 changes, then cell A1 needs to be recalculated. In fact, the spreadsheet engine can automatically determine the minimal amount of work needed to keep the whole spreadsheet up to date.
+By contrast, Reflex is based around the idea of *formulas*, which function much like the formulas in a spreadsheet. Imagine a spreadsheet in which cell A1 has a formula that references the value of cells A2 and A3. There's no need to manually "subscribe" to those cells - the spreadsheet engine simply knows that when the value of cells A2 or A3 changes, then cell A1 needs to be recalculated. In fact, the spreadsheet engine can automatically determine the minimal amount of work needed to keep the whole spreadsheet up to date.
 
-Of course, data sources in a game world are not arranged in rows and columns like a spreadsheet; rather, they form a directed graph of dependencies. A hypothetical AI-controlled enemy may decide to attack the player based on a number of inputs: the physical distance between the two characters, the current health level, relative combat power, whether there are any allies nearby, or any number of other factors depending on the needs of the game. Formulas within the Reflex framework can depend on a diverse and flexible selection of possible data sources, including user input, actor state, combat, stories and quests, and so on.
+Of course, data sources in a game world are not arranged in rows and columns like a spreadsheet; rather, they form a directed graph of dependencies. A hypothetical AI-controlled enemy may decide to attack the player based on a number of inputs: the physical distance between the two characters, the current health level, relative combat power, whether there are any allies nearby, or any number of other factors depending on the needs of the game. Formulas within the Reflex framework can depend on a diverse and flexible selection of possible data sources, including user input, actor state, combat, stories and quests, traps and puzzles, and so on.
 
 One way to visualize this is to think of the entire game world, and everything in it, as a kind of mathematical equation. This equation is made up of constants (the data provided by the game author), variables (the inputs from the user and the mutable state of the world), operators, and functions: all of which are arranged according to the designer's intent. The output of this equation is a set of parameters which drive the animation and state of the 3D objects presented to the player.
 
@@ -22,7 +22,7 @@ This approach matches closely with our intuitive notions of cause and effect log
 * *Does this faction hate me?*
 * *How much gold do I have?*
 
-In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low, regardless of what state it was in the past. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa. For most kinds of game logic, we care more about levels than we do about edges, and it's easier to think in those terms.
+In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa. For most kinds of game logic, we care more about levels than we do about edges, and it's easier to think in those terms.
 
 ## Reactive Backtracking
 
@@ -36,15 +36,20 @@ Moreover, this decision tree is *reactive* - it uses the same concepts as React.
 
 Reflex is also designed to work with large virtual worlds, where only a portion of the world is loaded into memory at any given time. This "world splitting" is similar in concept to the "code splitting" functionality of bundlers like Webpack and Vite. As the player moves about the landscape, different 3D models and resources are loaded into the game. This includes the data that defines the game logic for those elements.
 
-Objects which are far from the current view position are put into a "suspended" state, in which the formulae associated with that object stop reacting to state changes. Later when the object comes into view, reactivity is "resumed" and any formulae are caught up with the most recent state.
+Objects which are far from the current view position can be put into a "suspended" state, whereby the formulae associated with that object stop reacting to state changes. Later when the object comes into view, reactivity is "resumed" and those formulae will be re-evaluated with the most recent state.
 
-This also means that formulas can include references to cacheable resources, such that a formula knows when the resource has been evicted from the cache and when it is reloaded.
+This also means that formulas can include references to resources which are loaded asynchronously and then cached. A formula knows when the resource is ready to use, and also knows when it has been evicted from the cache.
 
 ## Reflection and Integration
 
-Reflex includes a reflection system that allows JavaScript classes to become interactively editable. Often a game or VR application will have many internal data structures that control behavior. It is convenient to be able to edit these structures in a property sheet UI. This requires adding runtime type information to the classes so that the editor UI can know how to render the appropriate widget for modifying that property. Reflex provides the framework for adding these annotations at the class level, as well as facilities for serializing and deserializing this data into JSON.
+Reflex includes a reflection system that allows JavaScript classes to become interactively editable. Often a game or VR application will have many internal data structures that control behavior. It is convenient to be able to edit these structures in a property sheet UI. This requires adding runtime type information to the classes and other data types so that the editor UI can know how to render the appropriate widgets for modifying the properties of that type. Reflex provides the framework for adding these annotations at the class level, as well as facilities for serializing and deserializing this data into JSON.
 
 There is a separate package which provides a set of React UI widgets for interactively editing objects which have been annotated with property types.
+
+## What Reflex is not
+
+* Reflex is not a game engine; rather it is one component that makes up a game engine.
+* Reflex does not define any specific behavior for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are components which are authored using the Reflex framework.
 
 ## About the name
 
