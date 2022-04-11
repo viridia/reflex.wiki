@@ -1,4 +1,4 @@
 # Table of Contents
 
-* [[Reflex Overview|Reflex Overview]]
+* [[Introduction to Reflex]]
 * [[High-Level Architecture|High-Level Architecture]]
