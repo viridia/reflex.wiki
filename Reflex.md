@@ -22,7 +22,7 @@ This approach matches closely with our intuitive notions of cause and effect log
 
 In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low, regardless of what state it was in the past. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa. For most kinds of game logic, we care more about levels than we do about edges, and it's easier to think in those terms.
 
-## Backtracking
+## Reactive Backtracking
 
 Reflex also helps handle complexities involved with *back-tracking* logic. Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to (a) get up from the table they are sitting in, (b) go over to the bartender and buy a drink, (c) go back to their table, drink in hand, and sit down, and (d) enjoy their delicious beverage. All is well and good if everything goes according to plan. But what if a churlish villager bumps into our character and knocks the drink out of their hand? Now step (d) can no longer proceed since the character no longer has a drink - the plan has failed. Instead, we must regress back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
 
