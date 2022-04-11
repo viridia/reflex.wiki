@@ -38,6 +38,12 @@ Objects which are far from the current view position are put into a "suspended" 
 
 This also means that formulas can include references to cacheable resources, such that a formula knows when the resource has been evicted from the cache and when it is reloaded.
 
+## Reflection and Integration
+
+Reflex includes a reflection system that allows JavaScript classes to become interactively editable. Often a game or VR application will have many internal data structures that control behavior. It is convenient to be able to edit these structures in a property sheet UI. This requires adding runtime type information to the classes so that the editor UI can know how to render the appropriate widget for modifying that property. Reflex provides the framework for adding these annotations at the class level, as well as facilities for serializing and deserializing this data into JSON.
+
+There is a separate package which provides a set of React UI widgets for interactively editing objects which have been annotated with property types.
+
 ## About the name
 
 The name "Reflex" has a three-fold meaning:
