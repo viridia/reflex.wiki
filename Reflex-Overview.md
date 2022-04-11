@@ -1,5 +1,3 @@
-# Reflex Overview
-
 **Reflex** is a framework for creating reactive behaviors for interactive environments and autonomous agents in virtual worlds. It is inspired by a number of popular packages in the React ecosystem: React hooks, MobX, Zustand, Recoil, React-Query and others.
 
 Unlike these other packages, however, Reflex isn't intended to be used for generating HTML web pages. Instead, its purpose is to drive behavior of interactive elements within an interactive 3D virtual world, particularly the kind of world used in VR applications and games. Reflex isn't responsible for rendering or visualization - rather, it manages the "game logic": the state of the game world and how that state evolves over time. Reflex is particularly useful for implementing story-driven experiences, that is, experiences where the sequence of events is driven by one or more story arcs; however, it can also be used for other kinds of interactive experiences as well.
