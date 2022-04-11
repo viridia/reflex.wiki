@@ -38,6 +38,14 @@ Objects which are far from the current view position are put into a "suspended" 
 
 This also means that formulas can include references to cacheable resources, such that a formula knows when the resource has been evicted from the cache and when it is reloaded.
 
+## About the name
+
+The name "Reflex" has a three-fold meaning:
+
+* Reflex is a reactive framework, and a "reflex" is a kind of involuntary reaction.
+* The name "reflex" also sounds like "reflects", which is appropriate since Reflex also contains a reflection framework.
+* There's a naming pattern whereby large state management frameworks in the React ecosystem begin with the letters "re" - React, Redux, Recoil.
+
 ## Layers
 
 * Observables
