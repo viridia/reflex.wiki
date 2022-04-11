@@ -22,6 +22,25 @@ In electronic engineering, this is referred to as "level-triggered" logic, which
 
 Reflex also helps handle complexities involved with *back-tracking* logic. Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to (a) get up from the table they are sitting in, (b) go over to the bartender and buy a drink, (c) go back to their table, drink in hand, and sit down, and (d) enjoy their delicious beverage. All is well and good if everything goes according to plan. But what if a churlish villager bumps into our character and knocks the drink out of their hand? Now step (d) can no longer proceed since the character no longer has a drink - the plan has failed. Instead, we must regress back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
 
-Reflex allows you, the game author, to structure goals declaratively - instead of having to write a lot of complex game logic, you can assemble goals out of standard modular units, or you can invent new kinds of goals and actions that form part of the character's decision tree.
+Reflex allows you, the game author, to structure goals declaratively rather than imperatively - instead of having to write a lot of complex game logic, you can assemble goals out of standard modular units - or invent new goal units of your own design.
 
 Moreover, this decision tree is *reactive* - it uses the same concepts as React.js, except that the tree being created here is not an HTML DOM but a tree of goals and subgoals.
+
+## Layers
+
+* Observables
+* Tracking Contexts
+* Type Descriptors
+
+* Reflection
+* Compiled Formulas
+* Type operations
+
+* Recording Contexts
+* Hooks
+
+* Observable Trees
+
+## Reflex UI
+
+## Reflex React
