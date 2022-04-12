@@ -36,13 +36,20 @@ Similarly, imperative code only has effect when it’s actually executing, but y
 
 The alternative is to use a *declarative* approach - rather than coding a set of instructions that execute in a predetermined order, we simply tell the framework what we want to have happen, and let it figure out how to do it. We can specify dependency relationships that say that some things have to happen before other things, but like a mathematical equation (or spreadsheet formula) those relationships are *timeless* - they hold true even when they are not being evaluated.
 
+This is exactly what reactive programming is about.
+
 ## Backtracking
 
-Reflex also helps handle complexities involved with *back-tracking* logic. Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to (a) get up from the table they are sitting in, (b) go over to the bartender and buy a drink, (c) go back to their table, drink in hand, and sit down, and (d) enjoy their delicious beverage. All is well and good if everything goes according to plan. But what if a churlish villager bumps into our character and knocks the drink out of their hand? Now step (d) can no longer proceed since the character no longer has a drink - the plan has failed. Instead, we must regress back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
+Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to:
 
-Reflex allows you, the game author, to structure goals declaratively rather than imperatively - instead of having to write a lot of complex game logic, you can assemble goals out of standard modular units - or invent new goal units of your own design. And because this hierarchy of goals and subgoals is *timeless* - meaning that instead of executing in a linear order, the elements are continuously evaluated based on their dependency relationships - your can focus on the end user experience rather than getting caught up in the details of what code statements should execute in what order and how often.
+* (a) get up from the table they are sitting in;
+* (b) go over to the bartender and buy a drink;
+* (c) go back to their table, drink in hand, and sit down, and
+* (d) enjoy their delicious beverage.
 
-Moreover, this decision tree is *reactive* - it uses the same concepts as React.js, except that the tree being created here is not an HTML DOM but a tree of goals and subgoals.
+All is well and good if everything goes according to plan. But what if a churlish villager bumps into our character and knocks the drink out of their hand? Now step (d) can no longer proceed since the character no longer has a drink - the plan has failed. Instead, we must regress back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
+
+With reactive programming and declarative goals, we can build goals that are capable of *regression* - that is, backtracking to earlier states and re-evaluating those goals in light of the new situation. These goal hierarchies can be constructed out of standard building blocks (subgoals) or you can invent new building blocks of your own.
 
 ## World-Splitting
 
