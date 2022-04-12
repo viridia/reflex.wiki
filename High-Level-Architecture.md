@@ -12,11 +12,33 @@ The `TrackingContext` class implements the classic observer pattern. It tracks a
 
 ## Type Descriptors
 
+The type descriptors subsystem provides a collection of data structures that hold information about various JavaScript types. This includes primitive types such as booleans, numbers and strings; as well as more complex types such as arrays, classes, unions and so on. In most cases, these type descriptors will be created statically using type constructor functions, as in the following example:
+
+```ts
+ExampleClass.descriptor = classType<ExampleClass>({
+  name: 'ExampleClass',
+  properties: {
+    optionalProp: optionalField(stringType()),
+    arrayProp: optionalField(arrayType(integerType())),
+  },
+});
+```
+
+In addition, the descriptors package includes a suite of functions for operating on type descriptors, including:
+
+* serialization and deserialization of descriptors (`encode()` / `decode()`)
+* serialization and deserialization of data that is described by the descriptors (`marshal()` / `unmarshal()`)
+* type predicates (`assignable()`, `istype()`)
+* cloning and creating (`clone()`, `create()`)
+* type transforms (`transform()`)
+* data validation (`validate()`)
+* equality testing (`equalTypeDescriptors()`, `equalPropValues()`)
+* string formatting of descriptors (`formatDescriptor()`)
+* named type registration (`class TypeRegistry`)
+
 ## Detailed Description
 
 * Observables
-* Tracking Contexts
-* Type Descriptors
 
 * Reflection
 * Compiled Formulas
