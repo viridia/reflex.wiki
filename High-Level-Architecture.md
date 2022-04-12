@@ -96,7 +96,7 @@ A `CompiledFormula` is the next step up from formulas that have been parsed, and
 
 The reflection subsystem takes an ordinary JavaScript class and makes its properties observable. Under the hood, it replaces the class properties with getter and setter methods that access a hidden `Observable`.
 
-This means that tracking contexts can now subscribe to changes to those properties. It also means that recording contexts can remember which properties were accessed during a reaction.
+This means that tracking contexts can now subscribe to changes to those properties. Instead of calling `Observable.set()`, you simply assign to the property like you normally would. It also means that recording contexts can remember which properties were accessed during a reaction.
 
 ## Observable Trees
 
