@@ -44,10 +44,15 @@ Reflex includes a reflection system that allows JavaScript classes to become int
 
 There is a separate package which provides a set of React UI widgets for interactively editing objects which have been annotated with property types.
 
+Here's an example of what an interactive property editor could look like:
+
+<img width="333" alt="reflex-edit" src="https://user-images.githubusercontent.com/1166135/163053407-72b3714b-dd86-4f76-b6d7-445266d2d1da.png">
+
 ## What Reflex is not
 
 * Reflex is not a game engine; rather it is one component that makes up a game engine.
-* Reflex does not define any specific behavior for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are components which are authored using the Reflex framework.
+* Reflex is not a single unified solution, but rather a toolbox of different approaches for managing state.
+* Reflex does not define any specific behavior or appearance for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are implemented as components or plugins, authored on top of the Reflex framework.
 
 ## About the name
 
