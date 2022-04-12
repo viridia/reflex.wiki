@@ -59,6 +59,26 @@ Any `Observables` that are accessed during the call to `action()` will be added 
 (If you have ever used the MobX framework, this pattern will be familiar.)
 
 ## Hooks
+
+Reflex provides a set of 'hook functions' that are very similar to the ones provided in React:
+
+* `useState()`
+* `useReducer()`
+* `useEffect()`
+* `useMemo()`
+* `useCallback()`
+* `useRef()`
+
+These functions operate identically to their React counterparts, although they are a separate implementation that does not depend on React. These aren't the only hook functions Reflex provides, however:
+
+* `useQuery()`
+* `useQueries()`
+* `useFlipFlop()`
+* `useMonoid()`
+* `useScheduledReaction()`
+
+All of these hooks are designed to be used in the context of observables and tracking contexts, triggering a reaction and recomputation whenever the state of a hook changes.
+
 ## Formula Parser
 ## Compiled Formulas
 ## Reflection
