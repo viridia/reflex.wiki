@@ -1,10 +1,10 @@
-Reflex includes a number of different modules and subsystems, as shown in the following illustration:
+Reflex includes a number of different building blocks, as shown in the following illustration:
 
 ![reflex-arch](https://user-images.githubusercontent.com/1166135/162852026-e155d58b-63af-49f0-a6ca-178818524a17.png)
 
-The arrows in this diagram depict dependencies between subsystems. Note that it is possible to use some parts of the library without others. For example, the **Observables** module only depends on the **Tracking Context** and **Type Descriptors** modules, and can be used indepdently from any of the other modules.
+The arrows in this diagram depict dependencies between blocks. Note that it is possible to use some parts of the library without others. For example, the **Observables** block only depends on the **Tracking Context** and **Type Descriptors** blocks, and can be used indepdently from any of the other blocks.
 
-The next section will provide a brief description of each subsystem, starting from the lowest-level components and working upwards.
+The next section will provide a brief description of each buulding block, starting from the lowest-level components and working upwards.
 
 ## Tracking Contexts
 
@@ -12,7 +12,7 @@ The `TrackingContext` class implements the classic observer pattern. It tracks (
 
 ## Type Descriptors
 
-The type descriptors subsystem provides a collection of data structures that hold information about various JavaScript types. This includes primitive types such as booleans, numbers and strings; as well as more complex types such as arrays, classes, unions and so on. In most cases, these type descriptors will be created statically using type constructor functions, as in the following example:
+The type descriptors block provides a collection of data structures that hold runtime information about various JavaScript types. This includes primitive types such as booleans, numbers and strings; as well as more complex types such as arrays, classes, unions and so on. In most cases, these type descriptors will be created statically using type constructor functions, as in the following example:
 
 ```ts
 ExampleClass.descriptor = classType<ExampleClass>({
@@ -31,11 +31,11 @@ In addition, the descriptors package includes a suite of functions for operating
 * serialization and deserialization of descriptors (`encode()` / `decode()`)
 * serialization and deserialization of data that is described by the descriptors (`marshal()` / `unmarshal()`)
 * type predicates (`assignable()`, `istype()`)
-* cloning and creating (`clone()`, `create()`)
-* type transforms (`transform()`)
+* cloning and creating data (`clone()`, `create()`)
+* type transformations (`transform()`)
 * data validation (`validate()`)
 * equality testing (`equalTypeDescriptors()`, `equalPropValues()`)
-* string formatting of descriptors (`formatDescriptor()`)
+* string formatting of descriptors and debugging output (`formatDescriptor()`)
 * named type registration (`class TypeRegistry`)
 
 ## Observables
@@ -48,8 +48,9 @@ Different subclasses of `Observable` produce values in different ways. `Variable
 
 ## Recording Context
 
-One drawback of observables is the need to manually subscribe observers using `addObserver()`. However, this subscription can be done automatically by settings up a recording context - a `TrackingContext` which automatically remembers which observables have been accessed in the previous update cycle.
+One drawback of observables is the need to manually subscribe observers using `addObserver()`. However, this subscription can be done automatically by settings up a *recording context* - a `TrackingContext` which automatically remembers which observables have been accessed in the previous update cycle.
 
+Here's an example of performing an action within the scope of a recording context.
 ```ts
 const result = withRecordingContext(trackingContext, () => action());
 ```
@@ -83,17 +84,30 @@ All of these hooks are designed to be used in the context of observables and tra
 
 ## Formula Parser
 
-Reflex allows formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
+Reflex allows reactive formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
 
 ## Compiled Formulas
 
 A `CompiledFormula` is the next step up from formulas that have been parsed, and combines several of the subsystems that have already been discussed: it uses a combination of recording contexts, hooks, observables and parsed formulas to create an `Observable` that automatically recomputes its value whenever any of its dependencies change.
 
 ## Reflection
+
+The reflection subsystem takes an ordinary JavaScript class and makes its properties observable. Under the hood, it replaces the class properties with getter and setter methods that access a hidden `Observable`.
+
+This means that tracking contexts can now subscribe to changes to those properties. It also means that recording contexts can remember which properties were accessed during a reaction.
+
 ## Observable Trees
 
+The `ObservableTree` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent a DOM - it's *any* kind of tree.
 
-# Other packages
-## Reflex UI
+The main use case for `ObservableTree` is to manage hierarchical goal trees.
+
+# Other Reflex packages
 
 ## Reflex React
+
+`reflex-react` is a collection of React hooks that bridge between the world of observables and the world of React. For example, `useObservable()` is a hook which triggers a re-render of the React component whenever an `Observable` changes state.
+
+## Reflex UI
+
+`reflex-ui` is a set of user interface widgets used in creating property-sheet editors for reflected classes and objects.
