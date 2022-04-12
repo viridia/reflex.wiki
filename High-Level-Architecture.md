@@ -8,7 +8,7 @@ The next section will provide a brief description of each subsystem, starting fr
 
 ## Tracking Contexts
 
-The `TrackingContext` class implements the classic observer pattern. It tracks a set of observable objects, and calls a reaction function whenever any of the observables reports a change.
+The `TrackingContext` class implements the classic observer pattern. It tracks ("observes") a set of observable objects, and calls a reaction function whenever any of those observables reports a change. When the tracking context is `disposed()`, all references to observables will be unsubscribed and released.
 
 ## Type Descriptors
 
@@ -36,19 +36,19 @@ In addition, the descriptors package includes a suite of functions for operating
 * string formatting of descriptors (`formatDescriptor()`)
 * named type registration (`class TypeRegistry`)
 
-## Detailed Description
+## Observables
 
-* Observables
+The `Observable` class is the base class for all observable values - that is, 
 
-* Reflection
-* Compiled Formulas
-* Type operations
+## Recording Context
+## Hooks
+## Formula Parser
+## Compiled Formulas
+## Reflection
+## Observable Trees
 
-* Recording Contexts
-* Hooks
 
-* Observable Trees
-
+# Other packages
 ## Reflex UI
 
 ## Reflex React
