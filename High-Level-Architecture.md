@@ -48,7 +48,15 @@ Different subclasses of `Observable` produce values in different ways. `Variable
 
 ## Recording Context
 
-A recording context is a `TrackingContext` which records 
+One drawback of observables is the need to manually subscribe observers using `addObserver()`. However, this subscription can be done automatically by settings up a recording context - a `TrackingContext` which automatically remembers which observables have been accessed in the previous update cycle.
+
+```ts
+const result = withRecordingContext(trackingContext, () => action());
+```
+
+Any `Observables` that are accessed during the call to `action()` will be added to the tracking context.
+
+(If you have ever used the MobX framework, this pattern will be familiar.)
 
 ## Hooks
 ## Formula Parser
