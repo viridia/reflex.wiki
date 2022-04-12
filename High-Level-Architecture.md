@@ -24,6 +24,8 @@ ExampleClass.descriptor = classType<ExampleClass>({
 });
 ```
 
+Type Descriptors are used in multiple ways. One important use case is to automatically generate a user interface that can edit data for a given type. Another use case is to generate error messages when compiling formulas that reference data of a particular type.
+
 In addition, the descriptors package includes a suite of functions for operating on type descriptors, including:
 
 * serialization and deserialization of descriptors (`encode()` / `decode()`)
@@ -38,7 +40,11 @@ In addition, the descriptors package includes a suite of functions for operating
 
 ## Observables
 
-The `Observable` class is the base class for all observable values - that is, 
+The `Observable` class is an abstract base class for all observable values. It maintains a list of observers (`TrackingContext`s) and triggers a reaction when the observed data changes. This reaction is batched and debounced, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
+
+The `Observable` class also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of an observable.
+
+
 
 ## Recording Context
 ## Hooks
