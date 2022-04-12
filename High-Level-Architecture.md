@@ -44,9 +44,12 @@ The `Observable` class is an abstract base class for all observable values. It m
 
 The `Observable` class also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of an observable.
 
-
+Different subclasses of `Observable` produce values in different ways. `Variable` is the simplest type, which allows values to be stored directly. `Derivation` is an observable that computes a value based on other observables. More complex types of observables such as `CompiledFormula` and `ObservableTree` are described in later sections.
 
 ## Recording Context
+
+A recording context is a `TrackingContext` which records 
+
 ## Hooks
 ## Formula Parser
 ## Compiled Formulas
