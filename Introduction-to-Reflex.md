@@ -22,7 +22,21 @@ This approach matches closely with our intuitive notions of cause and effect log
 
 In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa. For most kinds of game logic, we care more about levels than we do about edges, and it's easier to think in those terms.
 
-## Reactive Backtracking
+## Reactivity and Time
+
+The concept of *time* in a game world is hard to deal with in an imperative language. The rate at which the story unfolds, and the order in which those events occur, are far removed from the execution order of statements within a function or source file. It does no good if your sweeping epic plays out in 12 microseconds.
+
+There are really two different time scales involved: there's the time scale of machine instructions and CPU clock cycles, and the time scale of events as perceived by the player. Bridging the game between these two realms is the source of much complexity when authoring a game or interactive experience.
+
+There is also added complexity around the fact that any sequence of events has to be interruptible - if you kill the quest giver before completing the quest, the game needs to recover gracefully. So merely having an `async` function with `awaits` is not good enough.
+
+There’s complexity around integrating the output of multiple event sources, where the events can occur in any order - you need state to keep track of which events have already occurred.
+
+Similarly, imperative code only has effect when it’s actually executing, but you don’t want to have every script running constantly, checking to see what's changed. In order to maintain the high frame rates expected of modern games, game logic has to be careful to limit what calculations are performed each animation update cycle. Requiring the game developer to do this "execution triage" means extra work.
+
+The alternative is to use a *declarative* approach - rather than coding a set of instructions that execute in a predetermined order, we simply tell the framework what we want to have happen, and let it figure out how to do it. We can specify dependency relationships that say that some things have to happen before other things, but like a mathematical equation (or spreadsheet formula) those relationships are *timeless* - they hold true even when they are not being evaluated.
+
+## Backtracking
 
 Reflex also helps handle complexities involved with *back-tracking* logic. Often a story requires certain steps to be carried out in a particular order. Say a character is in a tavern and wants a drink - so they formulate a plan to (a) get up from the table they are sitting in, (b) go over to the bartender and buy a drink, (c) go back to their table, drink in hand, and sit down, and (d) enjoy their delicious beverage. All is well and good if everything goes according to plan. But what if a churlish villager bumps into our character and knocks the drink out of their hand? Now step (d) can no longer proceed since the character no longer has a drink - the plan has failed. Instead, we must regress back to step (a) to get another drink (assuming we don't pick a fight with the moron who spilled our drink!).
 
