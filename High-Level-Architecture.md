@@ -69,7 +69,7 @@ Reflex provides a set of 'hook functions' that are very similar to the ones prov
 * `useCallback()`
 * `useRef()`
 
-These functions operate identically to their React counterparts, although they are a separate implementation that does not depend on React. These aren't the only hook functions Reflex provides, however:
+These functions operate identically to their React counterparts, although they are a separate implementation that does not depend on React. These aren't the only hook functions Reflex provides, however, there are others:
 
 * `useQuery()`
 * `useQueries()`
@@ -77,10 +77,18 @@ These functions operate identically to their React counterparts, although they a
 * `useMonoid()`
 * `useScheduledReaction()`
 
+In addition, you can write your own hooks based on these.
+
 All of these hooks are designed to be used in the context of observables and tracking contexts, triggering a reaction and recomputation whenever the state of a hook changes.
 
 ## Formula Parser
+
+Reflex allows formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
+
 ## Compiled Formulas
+
+A `CompiledFormula` is the next step up from formulas that have been parsed, and combines several of the subsystems that have already been discussed: it uses a combination of recording contexts, hooks, observables and parsed formulas to create an `Observable` that automatically recomputes its value whenever any of its dependencies change.
+
 ## Reflection
 ## Observable Trees
 
