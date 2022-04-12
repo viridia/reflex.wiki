@@ -1,4 +1,4 @@
-**Reflex** is a framework for creating reactive behaviors for interactive environments and autonomous agents in virtual worlds. It is inspired by a number of popular packages in the React ecosystem: React hooks, MobX, Zustand, Recoil, React-Query and others.
+**Reflex** is a framework for creating reactive behaviors for interactive environments and autonomous agents in virtual worlds. It is inspired by a number of popular packages in the React ecosystem: [React hooks](https://reactjs.org/docs/hooks-intro.html), [MobX](https://mobx.js.org/README.html), [Zustand](https://www.npmjs.com/package/zustand), [Recoil](https://recoiljs.org/), [React-Query](https://react-query.tanstack.com/), [Solid.js](https://www.solidjs.com/) and others.
 
 Unlike these other packages, however, Reflex isn't intended to be used for generating HTML web pages. Instead, its purpose is to drive behavior of interactive elements within an interactive 3D virtual world, particularly the kind of world used in VR applications and games. Reflex isn't responsible for rendering or visualization - rather, it manages the "game logic": the state of the game world and how that state evolves over time. Reflex is particularly useful for implementing story-driven experiences, that is, experiences where the sequence of events is driven by one or more story arcs; however, it can also be used for other kinds of interactive experiences as well.
 
@@ -32,7 +32,7 @@ Moreover, this decision tree is *reactive* - it uses the same concepts as React.
 
 ## World-Splitting
 
-Reflex is also designed to work with large virtual worlds, where only a portion of the world is loaded into memory at any given time. This "world splitting" is similar in concept to the "code splitting" functionality of bundlers like Webpack and Vite. As the player moves about the landscape, different 3D models and resources are loaded into the game. This includes the data that defines the game logic for those elements.
+Reflex is also designed to work with large virtual worlds, where only a portion of the world is loaded into memory at any given time. This "world splitting" is similar in concept to the "code splitting" functionality of bundlers like [Webpack](https://webpack.js.org/) and [Vite](https://vitejs.dev/). As the player moves about the landscape, different 3D models and resources are loaded into the game. This includes the data that defines the game logic for those elements.
 
 Objects which are far from the current view position can be put into a "suspended" state, whereby the formulae associated with that object stop reacting to state changes. Later when the object comes into view, reactivity is "resumed" and those formulae will be re-evaluated with the most recent state.
 
