@@ -63,22 +63,22 @@ Any `Observables` that are accessed during the call to `action()` will be added 
 
 Reflex provides a set of 'hook functions' that are very similar to the [ones provided in React](https://reactjs.org/docs/hooks-overview.html):
 
-* `useState()`
-* `useReducer()`
-* `useEffect()`
-* `useMemo()`
-* `useCallback()`
-* `useRef()`
+* `withState()`
+* `withReducer()`
+* `withEffect()`
+* `withMemo()`
+* `withCallback()`
+* `withRef()`
 
 These functions operate mostly identically to their React counterparts, although they are a separate implementation that does not depend on React. The main difference is that when state changes happen, these hooks don't trigger a re-render, but rather a recomputation of the current formula.
 
 These aren't the only hook functions Reflex provides, however, there are others:
 
-* `useQuery()`
-* `useQueries()`
-* `useFlipFlop()`
-* `useMonoid()`
-* `useScheduledReaction()`
+* `withQuery()`
+* `withQueries()`
+* `withFlipFlop()`
+* `withMonoid()`
+* `withReaction()`
 
 In addition, you can write your own hooks based on these.
 
