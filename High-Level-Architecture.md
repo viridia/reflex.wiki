@@ -82,6 +82,8 @@ These aren't the only hook functions Reflex provides, however, there are others:
 
 In addition, you can write your own hooks based on these.
 
+Reflex uses a naming convention that hooks begin with the word `with`, similar to the way React hooks begin with `use` and Solid hooks begin with `create`. It's possible to use both Reflex and React in the same app - after all, a game needs a UI layer - so being able to tell the two kinds of hooks apart is important!
+
 All of these hooks are designed to be used in the context of observables and tracking contexts, triggering a reaction and recomputation whenever the state of a hook changes.
 
 ## Formula Parser
