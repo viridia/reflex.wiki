@@ -92,6 +92,7 @@ Here's an example of what an interactive property editor could look like:
 * Reflex is not a game engine; rather it is one component that makes up a game engine.
 * Reflex is not a single unified solution, but rather a toolbox of different approaches for managing state.
 * Reflex does not define any specific behavior or appearance for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are implemented as components or plugins, authored on top of the Reflex framework.
+* Reflex is not finished; it is still very much a work in progress, although it is being used in the development of a game.
 
 ## Release Status
 
