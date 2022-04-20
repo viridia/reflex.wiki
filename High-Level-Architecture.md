@@ -104,7 +104,7 @@ This means that tracking contexts can now subscribe to changes to those properti
 
 The `ObservableTree` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent a DOM - it's *any* kind of tree.
 
-The main use case for `ObservableTree` is to manage hierarchical goal trees.
+The main use case for `ObservableTree` is to manage hierarchical goal trees. However, `ObservableTree` by itself is abstract, and needs to be subclassed in order to do anything useful.
 
 # Other Reflex packages
 
