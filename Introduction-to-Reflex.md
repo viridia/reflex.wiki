@@ -81,6 +81,40 @@ Reflex will eventually be open source, however it has not yet been released to t
 
 Reflex currently "works" in the sense that it's a very useful tool for what I am working on, but it is not yet at the point where it would be useful to someone else other than me. One missing piece is some kind of small demo game that could demonstrate the utility of Reflex without being too complex to understand.
 
+## Future Work
+
+One idea that is not currently part of Reflex, but could be explored in the future, is the idea of using JSX syntax to describe character goals in a hierarchy:
+
+```tsx
+export const GuardPatrol: RC = () => {
+  const self = withSelf<Actor>();
+  const player = withPlayer();
+
+  return (
+    // Goals enabled in order of priority.
+    <Prioritized>
+      // Fight whenever there are enemies nearby
+      <Fight enabled={self.threat.highest} />
+
+      // Make a random remark when within 10 meters of the player
+      <Remark enabled={proximity(self, player, 10)} />
+
+      // Otherwise, do our standard patrol route.
+      <Sequence loop={true}>
+        <Travel waypoint={[10, 0, 10]} />
+        <Travel waypoint={[20, 0, 10]} />
+        <Travel waypoint={[20, 0, 20]} />
+        <Travel waypoint={[10, 0, 20]} />
+      </Sequence>
+    </Prioritized>
+  );
+}
+```
+
+In this (hypothetical) example, the variables `self`, `player` are reactive variables; similarly, `proximity()` and `self.threat.highest` are reactive expressions. This means that the goal tree will be re-evaluated whenever the value of any of those variables change, causing the character to react to changing circumstances.
+
+However, actually implementing this would require a custom JSX compiler, similar to what Solid.js uses. That's a fair amount of work.
+
 ## About the name
 
 The name "Reflex" has a three-fold meaning:
