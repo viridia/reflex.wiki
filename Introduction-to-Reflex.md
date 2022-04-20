@@ -75,6 +75,12 @@ Here's an example of what an interactive property editor could look like:
 * Reflex is not a single unified solution, but rather a toolbox of different approaches for managing state.
 * Reflex does not define any specific behavior or appearance for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are implemented as components or plugins, authored on top of the Reflex framework.
 
+## Release Status
+
+Reflex will eventually be open source, however it has not yet been released to the public. The main reason is because it is still under development. I (Talin) am developing reflex in conjunction with a game engine which has also not yet ready for release.
+
+Reflex currently "works" in the sense that it's a very useful tool for what I am working on, but it is not yet at the point where it would be useful to someone else other than me. One missing piece is some kind of small demo game that could demonstrate the utility of Reflex without being too complex to understand.
+
 ## About the name
 
 The name "Reflex" has a three-fold meaning:
