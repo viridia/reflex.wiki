@@ -14,6 +14,22 @@ By contrast, Reflex is based around the idea of *formulas*, which function much 
 
 Of course, data sources in a game world are not arranged in rows and columns like a spreadsheet; rather, they form a directed graph of dependencies. A hypothetical AI-controlled enemy may decide to attack the player based on a number of inputs: the physical distance between the two characters, the current health level, relative combat power, whether there are any allies nearby, or any number of other factors depending on the needs of the game. Formulas within the Reflex framework can depend on a diverse and flexible selection of possible data sources, including user input, actor state, combat, stories and quests, traps and puzzles, and so on.
 
+```ts
+// An example of a chest that opens when the player comes within 4 meters.
+const actions: ISceneryModule = {
+  exampleChest: {
+    // Override the 'open' attribute of the chest with a reactive formula.
+    // The formula will re-evaluate when the result of `useProximity()` changes from
+    // true to false and vice-versa.
+    open: () => {
+      const self = withSelf<WallTile>();
+      const player = withPlayer();
+      return withProximity(self, player, 4);
+    },
+  },
+};
+```
+
 One way to visualize this is to think of the entire game world, and everything in it, as a kind of mathematical equation. This equation is made up of constants (the data provided by the game author), variables (the inputs from the user and the mutable state of the world), operators, and functions: all of which are arranged according to the designer's intent. The output of this equation is a set of parameters which drive the animation and state of the 3D objects presented to the player.
 
 This approach matches closely with our intuitive notions of cause and effect logic - that is, for most things we naturally tend to think in terms of *states* rather than *events*:
