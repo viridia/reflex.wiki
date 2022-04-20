@@ -77,7 +77,7 @@ Here's an example of what an interactive property editor could look like:
 
 ## Release Status
 
-Reflex will eventually be open source, however it has not yet been released to the public. The main reason is because it is still under development. I (Talin) am developing reflex in conjunction with a game engine which has also not yet ready for release.
+Reflex will eventually be open source, however it has not yet been released to the public. The main reason is because it is still under development. I (Talin) am developing reflex in conjunction with a game engine which has also not yet ready for release. In fact, the code in this repo is actually a snapshot of the work in progress, which is currently in another repo; in the unlikely event that someone else wants to contribute code to Reflex, I'll go ahead and do the work needed to make this repo the source of truth.
 
 Reflex currently "works" in the sense that it's a very useful tool for what I am working on, but it is not yet at the point where it would be useful to someone else other than me. One missing piece is some kind of small demo game that could demonstrate the utility of Reflex without being too complex to understand.
 
