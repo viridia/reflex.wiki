@@ -2,6 +2,8 @@
 
 Unlike these other packages, however, Reflex isn't intended to be used for generating HTML web pages. Instead, its purpose is to drive behavior of interactive elements within an interactive 3D virtual world, particularly the kind of world used in VR applications and games. Reflex isn't responsible for rendering or visualization - rather, it manages the "game logic": the state of the game world and how that state evolves over time. Reflex is particularly useful for implementing story-driven experiences, that is, experiences where the sequence of events is driven by one or more story arcs; however, it can also be used for other kinds of interactive experiences as well.
 
+**BIG SCARY WARNING: This is still very much a work in progress.**
+
 ## Reactive formulas
 
 Although the Reflex framework contains many different features and subsystems, it is organized around a single core idea: using "reactive programming" techniques (popularized in frameworks such as React.js) to manage the changing state of the virtual world.
