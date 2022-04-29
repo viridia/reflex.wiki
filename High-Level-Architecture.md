@@ -40,6 +40,8 @@ In addition, the descriptors package includes a suite of functions for operating
 * string formatting of descriptors and debugging output (`formatDescriptor()`)
 * named type registration (`class TypeRegistry`)
 
+## Signals and Effects
+
 ## Formulas
 
 The `AbstractFormula` class is an abstract base class for formulas. It maintains a list of observers (`TrackingScope`s) and triggers a reaction when the observed data changes. This reaction is batched and debounced, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
