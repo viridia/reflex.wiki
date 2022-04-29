@@ -1,4 +1,4 @@
-**Reflex** is a framework for creating reactive behaviors for interactive environments and autonomous agents in virtual worlds. It is inspired by a number of popular packages in the React ecosystem: [React hooks](https://reactjs.org/docs/hooks-intro.html), [MobX](https://mobx.js.org/README.html), [Zustand](https://www.npmjs.com/package/zustand), [Recoil](https://recoiljs.org/), [React-Query](https://react-query.tanstack.com/), [Solid.js](https://www.solidjs.com/) and others.
+**Reflex** is a TypeScript framework for creating reactive behaviors for interactive environments and autonomous agents in virtual worlds. It is inspired by a number of popular packages in the React ecosystem: [React hooks](https://reactjs.org/docs/hooks-intro.html), [MobX](https://mobx.js.org/README.html), [Zustand](https://www.npmjs.com/package/zustand), [Recoil](https://recoiljs.org/), [React-Query](https://react-query.tanstack.com/), [Solid.js](https://www.solidjs.com/) and others.
 
 Unlike these other packages, however, Reflex isn't intended to be used for generating HTML web pages. Instead, its purpose is to drive behavior of interactive elements within an interactive 3D virtual world, particularly the kind of world used in VR applications and games. Reflex isn't responsible for rendering or visualization - rather, it manages the "game logic": the state of the game world and how that state evolves over time. Reflex is particularly useful for implementing story-driven experiences, that is, experiences where the sequence of events is driven by one or more story arcs; however, it can also be used for other kinds of interactive experiences as well.
 
@@ -8,9 +8,9 @@ Unlike these other packages, however, Reflex isn't intended to be used for gener
 
 Although the Reflex framework contains many different features and subsystems, it is organized around a single core idea: using "reactive programming" techniques (popularized in frameworks such as React.js) to manage the changing state of the virtual world.
 
-A typical game engine uses an "event-based" model of behavior: a game designer or programmer writes code, often in a scripting language, which subscribes to various event sources within the game engine, and then unsubscribes to those events when the code goes out of scope. This approach can seem fairly simple at first, but has a number of disadvantages that get worse as the scale and complexity of the game increases. For one thing, combining the results of multiple event sources requires keeping a lot of state variables around. Also, having to ensure that every subscription to an event source is paired with a corresponding unsubscription means opportunities for bugs and memory leaks.
+A typical game engine uses an "event-based" model of behavior: a game designer or programmer writes code, often in a scripting language, which subscribes to various event sources within the game engine, and then unsubscribes to those events when the code goes out of scope. While this approach may seem fairly simple at first, it has a number of disadvantages that get worse as the scale and complexity of the game increases. For one thing, combining the results of multiple event sources requires keeping a lot of state variables around. Also, having to ensure that every subscription to an event source is paired with a corresponding unsubscription means opportunities for bugs and memory leaks.
 
-By contrast, Reflex is based around the idea of *formulas*, which function much like the formulas in a spreadsheet. Imagine a spreadsheet in which cell A1 has a formula that references the value of cells A2 and A3. There's no need to manually "subscribe" to those cells - the spreadsheet engine simply knows that when the value of cells A2 or A3 changes, then cell A1 needs to be recalculated. In fact, the spreadsheet engine can automatically determine the minimal amount of work needed to keep the whole spreadsheet up to date.
+By contrast, Reflex is based around the idea of *formulas*, which function much like the formulas in a spreadsheet. Imagine a spreadsheet in which cell `A1` has a formula that references the value of cells `A2` and `A3`. There's no need to manually "subscribe" to those cells - the spreadsheet engine simply knows that when the value of cells `A2` or `A3` changes, then cell `A1` needs to be recalculated. In fact, the spreadsheet engine can automatically determine the minimal amount of work needed to keep the whole spreadsheet up to date.
 
 Of course, data sources in a game world are not arranged in rows and columns like a spreadsheet; rather, they form a directed graph of dependencies. A hypothetical AI-controlled enemy may decide to attack the player based on a number of inputs: the physical distance between the two characters, the current health level, relative combat power, whether there are any allies nearby, or any number of other factors depending on the needs of the game. Formulas within the Reflex framework can depend on a diverse and flexible selection of possible data sources, including user input, actor state, combat, stories and quests, traps and puzzles, and so on.
 
@@ -19,12 +19,10 @@ Of course, data sources in a game world are not arranged in rows and columns lik
 const actions: ISceneryModule = {
   exampleChest: {
     // Override the 'open' attribute of the chest with a reactive formula.
-    // The formula will re-evaluate when the result of `useProximity()` changes from
-    // true to false and vice-versa.
     open: () => {
-      const self = withSelf<WallTile>();
+      const self = withSelf();
       const player = withPlayer();
-      return withProximity(self, player, 4);
+      return self.position.distanceTo(player.position) <= 4;
     },
   },
 };
@@ -38,7 +36,9 @@ This approach matches closely with our intuitive notions of cause and effect log
 * *Does this faction hate me?*
 * *How much gold do I have?*
 
-In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa. For most kinds of game logic, we care more about levels than we do about edges, and it's easier to think in those terms.
+In electronic engineering, this is referred to as "level-triggered" logic, which means that the output of a circuit depends on the level of input - whether the voltage at the input terminal is high or low. The alternative is "edge-triggered" logic, meaning that the circuit is sensitive to *changes* in the input, a transition from low to high or vice versa.
+
+For most kinds of game logic, it's more natural to think about states ("levels") than it is to think about state *transitions* ("edges").
 
 ## Reactivity and Time
 
