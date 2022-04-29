@@ -71,33 +71,6 @@ Any `Observables` that are accessed during the call to `action()` will be added 
 
 (If you have ever used the MobX framework, this pattern will be familiar.)
 
-## Hooks
-
-Reflex provides a set of 'hook functions' that are very similar to the [ones provided in React](https://reactjs.org/docs/hooks-overview.html):
-
-* `withState()`
-* `withReducer()`
-* `withEffect()`
-* `withMemo()`
-* `withCallback()`
-* `withRef()`
-
-These functions operate mostly identically to their React counterparts, although they are a separate implementation that does not depend on React. The main difference is that when state changes happen, these hooks don't trigger a re-render, but rather a recomputation of the current formula.
-
-These aren't the only hook functions Reflex provides, however, there are others:
-
-* `withQuery()`
-* `withQueries()`
-* `withFlipFlop()`
-* `withMonoid()`
-* `withReaction()`
-
-In addition, you can write your own hooks based on these.
-
-Reflex uses a naming convention that hooks begin with the word `with`, similar to the way React hooks begin with `use` and Solid hooks begin with `create`. It's possible to use both Reflex and React in the same app - after all, a game needs a UI layer - so being able to tell the two kinds of hooks apart is important!
-
-All of these hooks are designed to be used in the context of observables and tracking contexts, triggering a reaction and recomputation whenever the state of a hook changes.
-
 ## Formula Parser
 
 Reflex allows reactive formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
