@@ -6,9 +6,11 @@ The arrows in this diagram depict dependencies between blocks. Note that it is p
 
 The next section will provide a brief description of each buulding block, starting from the lowest-level components and working upwards.
 
-## Tracking Contexts
+## Tracking Scopes
 
-The `TrackingContext` class implements the classic observer pattern. It tracks ("observes") a set of observable objects, and calls a reaction function whenever any of those observables reports a change. When the tracking context is `disposed()`, all references to observables will be unsubscribed and released.
+The `TrackingScope` type implements the classic observer pattern. It tracks ("observes") a set of observable objects (called "dependencies"), and calls a reaction function whenever any of those dependencies reports a change. When the tracking scope is `disposed()`, all references to dependencies will be unsubscribed and released.
+
+Tracking scopes are also used to track allocation of resources and are used to store context information (more on this later).
 
 ## Type Descriptors
 
@@ -24,7 +26,7 @@ ExampleClass.descriptor = classType<ExampleClass>({
 });
 ```
 
-Type Descriptors are used in multiple ways. One important use case is to automatically generate a user interface that can edit data for a given type. Another use case is to generate error messages when compiling formulas that reference data of a particular type.
+Type descriptors are used in multiple ways. One important use case is to automatically generate a user interface that can edit data for a given type. Another use case is to generate error messages when compiling formulas that reference data of a particular type.
 
 In addition, the descriptors package includes a suite of functions for operating on type descriptors, including:
 
@@ -38,11 +40,11 @@ In addition, the descriptors package includes a suite of functions for operating
 * string formatting of descriptors and debugging output (`formatDescriptor()`)
 * named type registration (`class TypeRegistry`)
 
-## Observables
+## Formulas
 
-The `Observable` class is an abstract base class for all observable values. It maintains a list of observers (`TrackingContext`s) and triggers a reaction when the observed data changes. This reaction is batched and debounced, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
+The `AbstractFormula` class is an abstract base class for formulas. It maintains a list of observers (`TrackingScope`s) and triggers a reaction when the observed data changes. This reaction is batched and debounced, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
 
-The `Observable` class also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of an observable.
+The `AbstractFormula` class also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of an observable.
 
 Different subclasses of `Observable` produce values in different ways. `Variable` is the simplest type, which allows values to be stored directly. `Derivation` is an observable that computes a value based on other observables. More complex types of observables such as `CompiledFormula` and `ObservableTree` are described in later sections.
 
@@ -100,11 +102,11 @@ The reflection subsystem takes an ordinary JavaScript class and makes its proper
 
 This means that tracking contexts can now subscribe to changes to those properties. Instead of calling `Observable.set()`, you simply assign to the property like you normally would. It also means that recording contexts can remember which properties were accessed during a reaction.
 
-## Observable Trees
+## Components
 
-The `ObservableTree` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent a DOM - it's *any* kind of tree.
+The `Component` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent an HTML DOM - it's *any* kind of tree.
 
-The main use case for `ObservableTree` is to manage hierarchical goal trees. However, `ObservableTree` by itself is abstract, and needs to be subclassed in order to do anything useful. Reflex doesn't provide an implementation of character goals, because those goals will be highly game-specific; but implementing goals on top of `ObservableTree` is relatively easy.
+The main use case for `Component` is to manage hierarchical goal trees. However, `Component` by itself is abstract, and needs to be subclassed in order to do anything useful. Reflex doesn't provide an implementation of character goals, because those goals will be highly game-specific; but implementing goals on top of `Component` is relatively easy.
 
 # Other Reflex packages
 
