@@ -44,11 +44,11 @@ In addition, the descriptors package includes a suite of functions for operating
 
 Reflex provides a set of functions for working with reactive state. The core functions are inspired by the Solid framework:
 
-* createSignal() - creates an atom of mutable state with a getter and a setter.
-* createEffect() - runs an effect function whenever it's dependencies change.
-* createMemo() - manages a reactive, memoized value and recomputes it when its dependencies change.
-* createRoot() - creates an untracked scope that can be disposed explicitly.
-* createQuery() - for dealing with asynchronous requests in a reactive manner.
+* `createSignal()` - creates an atom of mutable state with a getter and a setter.
+* `createEffect()` - runs an effect function whenever it's dependencies change.
+* `createMemo()` - manages a reactive, memoized value and recomputes it when its dependencies change.
+* `createRoot()` - creates an untracked scope that can be disposed explicitly.
+* `createQuery()` - for dealing with asynchronous requests in a reactive manner.
 
 ## Formulas
 
