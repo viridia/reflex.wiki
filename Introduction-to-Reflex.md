@@ -22,6 +22,8 @@ const actions: ISceneryModule = {
     open: () => {
       const self = withSelf();
       const player = withPlayer();
+
+      // "self.position" and "player.position" are reactive variables.
       return self.position.distanceTo(player.position) <= 4;
     },
   },
