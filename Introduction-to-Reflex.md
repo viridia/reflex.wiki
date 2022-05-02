@@ -105,6 +105,14 @@ Reflex will eventually be open source, however it has not yet been released to t
 
 Reflex currently "works" in the sense that it's a very useful tool for what I am working on, but it is not yet at the point where it would be useful to someone else other than me. One missing piece is some kind of small demo game that could demonstrate the utility of Reflex without being too complex to understand.
 
+## Prior Work
+
+I (Talin) am the author of a number of scripting languages for early games - particularly **SAGA** and **SAGA 2**, which are currently supported by the SCUMM VM. I also worked with a number of other custom game languages (**Edibles** at PostLinear entertainment, and **Edith** at Maxis, which was used in *The Sims*) during my time at those companies.
+
+In a non-professional capacity, I've programmed other embedded languages in games, particularly Lua, Python and C#. I've studied, but not used, Papyrus (used in the Bethesda Creation Kit) and GODOT Script.
+
+Over the years, I've developed a hunch that what games need to increase author productivity is not better syntax or clever languages, but rather rethinking the semantics of execution. Reflex is my attempt to validate this hunch.
+
 ## Future Work
 
 One idea that is not currently part of Reflex, but could be explored in the future, is the idea of using JSX syntax to describe character goals in a hierarchy:
