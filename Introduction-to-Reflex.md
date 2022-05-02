@@ -48,7 +48,7 @@ For most kinds of game logic, it's more natural to think about states ("levels")
 
 The concept of *time* in a game world is hard to deal with in an imperative language. The rate at which the story unfolds, and the order in which those events occur, are far removed from the execution order of statements within a function or source file. It does no good if your sweeping epic plays out in 12 microseconds.
 
-There are really two different time scales involved: there's the time scale of machine instructions and CPU clock cycles, and the time scale of events as perceived by the player. Bridging the game between these two realms is the source of much complexity when authoring a game or interactive experience.
+There are really two different time scales involved: there's the time scale of machine instructions and CPU clock cycles, and the time scale of events as perceived by the player. Bridging the gap between these two realms means the game author has to do extra work to ensure that modifications to the game state happen on the right schedule.
 
 There is also added complexity around the fact that any sequence of events has to be interruptible - if you kill the quest giver before completing the quest, the game needs to recover gracefully. So merely having an `async` function with `awaits` is not good enough.
 
