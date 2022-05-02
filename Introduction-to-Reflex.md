@@ -16,6 +16,7 @@ Of course, data sources in a game world are not arranged in rows and columns lik
 
 ```ts
 // An example of a chest that opens when the player comes within 4 meters.
+// This formula gets re-evaluated in response to the movement of objects in the world.
 const actions: ISceneryModule = {
   exampleChest: {
     // Override the 'open' attribute of the chest with a reactive formula.
