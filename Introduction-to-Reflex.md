@@ -54,7 +54,7 @@ There is also added complexity around the fact that any sequence of events has t
 
 There’s complexity around integrating the output of multiple event sources, where the events can occur in any order - you need state to keep track of which events have already occurred.
 
-Similarly, imperative code only has effect when it’s actually executing, but you don’t want to have every script running constantly, checking to see what's changed. In order to maintain the high frame rates expected of modern games, game logic has to be careful to limit what calculations are performed each animation update cycle. Requiring the game developer to do this "execution triage" means extra work.
+Similarly, imperative code only has effect when it’s actually executing, but you don’t want to have every script running constantly, checking to see what's changed. In order to maintain the high frame rates expected of modern games, game logic has to be careful to limit what calculations are performed each animation update cycle. Requiring the game developer to do this "execution triage" means even more work.
 
 The alternative is to use a *declarative* approach - rather than coding a set of instructions that execute in a predetermined order, we simply tell the framework what we want to have happen, and let it figure out how to do it. We can specify dependency relationships that say that some things have to happen before other things, but like a mathematical equation (or spreadsheet formula) those relationships are *timeless* - they hold true even when they are not being evaluated.
 
@@ -96,6 +96,7 @@ Here's an example of what an interactive property editor could look like:
 * Reflex is not a game engine; rather it is one component that makes up a game engine.
 * Reflex is not a single unified solution, but rather a toolbox of different approaches for managing state.
 * Reflex does not define any specific behavior or appearance for 3D objects, since behaviors will be different for different types of games and apps. Instead those behaviors are implemented as components or plugins, authored on top of the Reflex framework.
+* Reflex is not a machine learning system, although it does resemble an expert system in some respects. There is no "learning from examples" or training data; creating behavioral content within the framework is meant to be a creative, artistic experience.
 * Reflex is not finished; it is still very much a work in progress, although it is being used in the development of a game.
 
 ## Release Status
