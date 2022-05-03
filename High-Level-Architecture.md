@@ -1,16 +1,18 @@
 Reflex includes a number of different building blocks, as shown in the following illustration:
 
-![reflex-arch](https://user-images.githubusercontent.com/1166135/162852026-e155d58b-63af-49f0-a6ca-178818524a17.png)
+![reflex-arch](https://user-images.githubusercontent.com/1166135/166412154-7a88a5f3-1f5f-4b1c-a179-d26171988c27.png)
 
-The arrows in this diagram depict dependencies between blocks. Note that it is possible to use some parts of the library without others. For example, the **Observables** block only depends on the **Tracking Context** and **Type Descriptors** blocks, and can be used indepdently from any of the other blocks.
+It is possible to use some parts of the library without others. For example, the **Components** block only depends on the **TrackingScope** and **Type Descriptors** blocks, and can be used independently from any of the other blocks.
 
-The next section will provide a brief description of each buulding block, starting from the lowest-level components and working upwards.
+The next section will provide a brief description of each building block, starting from the lowest-level components and working upwards.
 
 ## Tracking Scopes
 
 The `TrackingScope` type implements the classic observer pattern. It tracks ("observes") a set of observable objects (called "dependencies"), and calls a reaction function whenever any of those dependencies reports a change. When the tracking scope is `disposed()`, all references to dependencies will be unsubscribed and released.
 
 Tracking scopes are also used to track allocation of resources and are used to store context information (more on this later).
+
+Tracking scopes support 'batched' updates, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
 
 ## Type Descriptors
 
@@ -26,7 +28,7 @@ ExampleClass.descriptor = classType<ExampleClass>({
 });
 ```
 
-Type descriptors are used in multiple ways. One important use case is to automatically generate a user interface that can edit data for a given type. Another use case is to generate error messages when compiling formulas that reference data of a particular type.
+Type descriptors are used in multiple ways. One important use case is to automatically generate a user interface, such as a PropertyGrid widget, that can edit data for a given type. Another use case is to generate error messages when compiling formulas that reference data of a particular type.
 
 In addition, the descriptors package includes a suite of functions for operating on type descriptors, including:
 
@@ -42,42 +44,24 @@ In addition, the descriptors package includes a suite of functions for operating
 
 ## Signals and Effects
 
-Reflex provides a set of functions for working with reactive state. The core functions are inspired by the Solid framework:
+Reflex provides a set of functions for working with reactive state. The core functions are inspired by the Solid framework, although there are some differences:
 
-* `createSignal()` - creates an atom of mutable state with a getter and a setter.
-* `createEffect()` - runs an effect function whenever it's dependencies change.
+* `createSignal()` - creates mutable variable with a getter and a setter which tracks observers and reports changes.
+* `createEffect()` - runs an effect function whenever its dependencies change.
 * `createMemo()` - manages a reactive, memoized value and recomputes it when its dependencies change.
-* `createRoot()` - creates an untracked scope that can be disposed explicitly.
+* `createRoot()` - creates an untracked scope with explicit disposal.
 * `createQuery()` - for dealing with asynchronous requests in a reactive manner.
+* `createWhen()` - runs an action function once when the given reactive condition returns true.
+* `createMutex()` - a reactive variable that allows only one holder at a time.
+* `createAtom()` - a low-level primitive that facilitates making more complex reactive structures.
 
-## Formulas
+## Cells
 
-The `AbstractFormula` class is an abstract base class for formulas. It maintains a list of observers (`TrackingScope`s) and triggers a reaction when the observed data changes. This reaction is batched and debounced, so that a swarm of small changes will trigger a single reaction instead of many small reactions.
+"Cells" are object properties that are reactive: when you read the value of the property, it remembers this fact and adds the current tracking scope to a subscriber list; when you write the value, it notifies all of the subscribers of the change.
 
-The `AbstractFormula` class also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of an observable.
+There are two types of cells: value cells (which can either be read or written) and formula cells (which can only be read - the value of the cell is computed via a function that can depend on other reactive sources).
 
-Different subclasses of `Observable` produce values in different ways. `Variable` is the simplest type, which allows values to be stored directly. `Derivation` is an observable that computes a value based on other observables. More complex types of observables such as `CompiledFormula` and `ObservableTree` are described in later sections.
-
-## Recording Context
-
-One drawback of observables is the need to manually subscribe observers using `addObserver()`. However, this subscription can be done automatically by settings up a *recording context* - a `TrackingContext` which automatically remembers which observables have been accessed in the previous update cycle.
-
-Here's an example of performing an action within the scope of a recording context.
-```ts
-const result = withRecordingContext(trackingContext, () => action());
-```
-
-Any `Observables` that are accessed during the call to `action()` will be added to the tracking context.
-
-(If you have ever used the MobX framework, this pattern will be familiar.)
-
-## Formula Parser
-
-Reflex allows reactive formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
-
-## Compiled Formulas
-
-A `CompiledFormula` is the next step up from formulas that have been parsed, and combines several of the subsystems that have already been discussed: it uses a combination of recording contexts, hooks, observables and parsed formulas to create an `Observable` that automatically recomputes its value whenever any of its dependencies change.
+Cells also contains a reference to a type descriptor, so it is always possible to determine, at runtime, the type of a cell.
 
 ## Reflection
 
@@ -87,9 +71,13 @@ This means that tracking contexts can now subscribe to changes to those properti
 
 ## Components
 
-The `Component` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent an HTML DOM - it's *any* kind of tree.
+The `Component` class implements a reactive tree structure, where different parts of the tree can be updated independently based on reactive computations. It is similar in concept to the React virtual DOM (although in implementation it more closely resembles the DOM of Solid.js). The major difference is that the tree being built does not represent an HTML DOM, it is more general than that, and can be used to manage any kind of tree.
 
 The main use case for `Component` is to manage hierarchical goal trees. However, `Component` by itself is abstract, and needs to be subclassed in order to do anything useful. Reflex doesn't provide an implementation of character goals, because those goals will be highly game-specific; but implementing goals on top of `Component` is relatively easy.
+
+## Formula Parser
+
+Reflex allows reactive formulas to be defined in a number of ways: As JavaScript functions, as hierarchies of objects, and as data loaded from a resource. For the latter case, it is often useful to be able to embed formula expressions inside of other game resources. The formula parser can take a simple expression like `distance(player, opponent) < 10` and transpile that into a JavaScript function which can then be executed directly. The formula parser only supports a limited set of operations, and strictly limits access to variables and globals outside the scope of the formula - preventing possible security exploits and vulnerabilities.
 
 # Other Reflex packages
 
