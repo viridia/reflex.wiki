@@ -44,7 +44,7 @@ In addition, the descriptors package includes a suite of functions for operating
 
 ## Signals and Effects
 
-Reflex provides a set of functions for working with reactive state. The core functions are inspired by the Solid framework, although there are some differences:
+Reflex provides a set of functions for working with reactive state. The core functions are inspired by the [Solid](https://www.solidjs.com/) framework, although there are some differences:
 
 * `createSignal()` - creates mutable variable with a getter and a setter which tracks observers and reports changes.
 * `createEffect()` - runs an effect function whenever its dependencies change.
@@ -54,6 +54,8 @@ Reflex provides a set of functions for working with reactive state. The core fun
 * `createWhen()` - runs an action function once when the given reactive condition returns true.
 * `createMutex()` - a reactive variable that allows only one holder at a time.
 * `createAtom()` - a low-level primitive that facilitates making more complex reactive structures.
+
+(Until I get around to writing the detailed API docs for these functions, I recommend reading the Solid documentation.)
 
 ## Cells
 
