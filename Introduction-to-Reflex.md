@@ -105,6 +105,10 @@ Reflex will eventually be open source, however it has not yet been released to t
 
 Reflex currently "works" in the sense that it's a very useful tool for what I am working on, but it is not yet at the point where it would be useful to someone else other than me. One missing piece is some kind of small demo game that could demonstrate the utility of Reflex without being too complex to understand.
 
+Example showing a spear trap driven by a pressure plate: 
+
+[![Example Video](https://img.youtube.com/vi/C-_TpDRSh2w/0.jpg)](https://www.youtube.com/watch?v=C-_TpDRSh2w "Example Video")
+
 ## Prior Work
 
 I (Talin) am the author of a number of scripting languages for early games - particularly **SAGA** and **SAGA 2**, which are currently supported by the SCUMM VM. I also worked with a number of other custom game languages (**Edibles** at PostLinear entertainment, and **Edith** at Maxis, which was used in *The Sims*) during my time at those companies.
