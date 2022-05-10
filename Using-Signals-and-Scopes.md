@@ -37,7 +37,7 @@ setValue(2);
 setValue(2);
 ```
 
-The function that is passed to createEffect is immediately run, and then re-run each time the signal changes. Because the getter function `getValue()` was called within the body of the effect function, the signal is automatically added to the tracking scope for the effect.
+The function that is passed to `createEffect()` is immediately run the first time, and then re-run each time the signal changes. Because the getter function `getValue()` was called within the body of the effect function, the signal is automatically added to the tracking scope for the effect.
 
 ## Tracking Scopes
 
