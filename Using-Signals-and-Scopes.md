@@ -32,6 +32,9 @@ setValue(1);
 
 // This will print "The value of the signal is 2"
 setValue(2);
+
+// Prints nothing, since the value did not change.
+setValue(2);
 ```
 
 The function that is passed to createEffect is immediately run, and then re-run each time the signal changes. Because the getter function `getValue()` was called within the body of the effect function, the signal is automatically added to the tracking scope for the effect.
