@@ -22,15 +22,15 @@ To show how reactivity works, let's create an "effect" - a calculation that is r
 ```ts
 const [getValue, setValue] = createSignal(0);
 
-// This will print "The value of the signal is 0"
+// This will print "The value of the signal is: 0"
 createEffect(() => {
   console.log('The value of the signal is:', getValue());
 });
 
-// This will print "The value of the signal is 1"
+// This will print "The value of the signal is: 1"
 setValue(1);
 
-// This will print "The value of the signal is 2"
+// This will print "The value of the signal is: 2"
 setValue(2);
 
 // Prints nothing, since the value did not change.
