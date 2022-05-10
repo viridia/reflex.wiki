@@ -53,4 +53,6 @@ Although the basic concepts of signals comes from the [Solid](https://www.solidj
 
 In Reflex, however, tracking scopes are used for simulation, not rendering. For rendering, there is already a root object which is the 3D scene graph, and that is typically managed by a 3D rendering framework such as three.js or Babylon.js. The task of the simulation is to modify the scene graph in response to signals.
 
-How the tracking scopes are to be arranged is a design choice. One obvious approach is to create a root tracking scope for each "actor", that is, each dynamically animated object in the scene. Within that root scope, we can create a number of reactive objects such as effects that control parameters for that actor.
+How the tracking scopes are to be arranged is a design choice. One obvious approach is to create a root tracking scope for each "actor", that is, each dynamically animated object in the scene. Within that root scope, we can create a number of reactive objects such as effects that control parameters for that actor. However, we can also create scopes for other parts of the game engine, such as the user interface or the resource loading system.
+
+Another difference is that in Solid, tracking scopes are almost always hidden - they are created implicitly by calls to `createEffect()` and `createRoot()`, and are hardly ever dealt with by application code. However, in the world of Reflex, with its heterogenous mix of multiple scopes, dealing with scopes explicitly is relatively common.
