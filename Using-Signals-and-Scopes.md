@@ -1,4 +1,4 @@
-Although the basic concepts of signal comes from the [Solid](https://www.solidjs.com/) framework, they way that they tend to be used in Reflex is very different. In a web frontend, there is typically a single "root" tracking scope which corresponds to the root of the HTML DOM, with sub-scopes that correspond to the components that make up the web page. Those components will be re-rendered when the signals that are tracked by those scopes report changes.
+Although the basic concepts of signals comes from the [Solid](https://www.solidjs.com/) framework, they way that they tend to be used in Reflex is very different. In a web frontend, there is typically a single "root" tracking scope which corresponds to the root of the HTML DOM, with sub-scopes that correspond to the components that make up the web page. Those components will be re-rendered when the signals that are tracked by those scopes report changes.
 
 In Reflex, however, tracking scopes are used for simulation, not rendering. For rendering, there is already a root object which is the 3D scene graph, and that is typically managed by a 3D rendering framework such as three.js or Babylon.js.
 
