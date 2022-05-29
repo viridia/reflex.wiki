@@ -39,7 +39,7 @@ When the value of the signal changes, the signal reports a change to its subscri
 
 ## Tracking Scopes
 
-In its simplest form, a tracking scope is a collection of signals, and an action function that gets called whenever any of those signals report a change. In the example of the previous section, the call to `createEffect()` automatically created a tracking scope which subscribed to the signals used within the body of the effect.
+In its simplest form, a tracking scope is a collection of signals being tracked, and an action function that gets called whenever any of those signals report a change. In the example of the previous section, the call to `createEffect()` automatically created a tracking scope which subscribed to the signals used within the body of the effect.
 
 It's possible to create a tracking scope manually via `new TrackingScope(actionFunction)`, but most of the time you'll work with functions like `createEffect` that create scopes implicitly.
 
