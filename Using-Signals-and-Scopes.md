@@ -13,11 +13,7 @@ console.log(getValue());
 setValue(1);
 ```
 
-Setting a signal's value will notify any subscribers that have subscribed to that signal. To understand how subscribers work, we need to introduce the concept of tracking scopes.
-
-## Effects
-
-To show how reactivity works, let's create an "effect" - a calculation that is run whenever a signal changes:
+Setting a signal's value will notify any subscribers that have subscribed to that signal. To understand how subscribers work, let's create an "effect":
 
 ```ts
 const [getValue, setValue] = createSignal(0);
@@ -37,7 +33,9 @@ setValue(2);
 setValue(2);
 ```
 
-The function that is passed to `createEffect()` is immediately run the first time, and then re-run each time the signal changes. Because the getter function `getValue()` was called within the body of the effect function, the signal is automatically added to the tracking scope for the effect.
+The `createEffect()` function takes a function as its argument; that function is called immediately, and any dependencies used within that function are tracked. In this case, because the getter function `getValue()` was called within the body of the effect, the signal we created is automatically added to the tracking scope for the effect.
+
+When the value of the signal changes, the signal reports a change to its subscriber, the effect, which causes the effect function to get re-executed.
 
 ## Tracking Scopes
 
