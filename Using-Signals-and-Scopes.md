@@ -35,7 +35,7 @@ setValue(2);
 
 The `createEffect()` function takes a function as its argument; that function is called immediately, and any dependencies used within that function are tracked. In this case, because the getter function `getValue()` was called within the body of the effect, the signal we created is automatically added to the tracking scope for the effect.
 
-When the value of the signal changes, the signal reports a change to its subscriber, the effect, which causes the effect function to get re-executed.
+When the value of the signal changes, the signal reports a change to its subscriber, the effect, which causes the effect function to get re-executed. This also causes the tracking scope to get re-built: each time the effect is run, the list of subscribers is generated based on the signals accessed within the body of the effect function.
 
 ## Tracking Scopes
 
