@@ -35,7 +35,7 @@ setValue(2);
 
 The `createEffect()` function takes a function as its argument; that function is called immediately, and any dependencies used within that function are tracked. In this case, because the getter function `getValue()` was called within the body of the effect, the signal we created is automatically added to the tracking scope for the effect.
 
-When the value of the signal changes, the signal reports a change to its subscriber, the effect, which causes the effect function to get re-executed. This also causes the tracking scope to get re-built: each time the effect is run, the list of subscribers is generated based on the signals accessed within the body of the effect function.
+When the value of the signal changes, the signal reports a change to its subscriber, the effect, which causes the effect function to get re-executed.
 
 ## Tracking Scopes
 
@@ -43,7 +43,9 @@ In its simplest form, a tracking scope is a collection of signals being tracked,
 
 It's possible to create a tracking scope manually via `new TrackingScope(actionFunction)`, but most of the time you'll work with functions like `createEffect` that create scopes implicitly.
 
-Whenever a signal is read (meaning that its getter function is called), the current tracking scope will add the signal to its list of subscribers. When the signal is written, all of the current subscribers are notified. Afterwards, the subscriber lists are cleared - in other words, the subscriptions are "notify once" and must be re-subscribed each time. In most cases, the action function associated with the tracking scope will re-run the same calculation that originally caused the signals to be subscribed, so running that calculation again will cause those same signals to be re-subscribed.
+Whenever a signal is read (meaning that its getter function is called), the current tracking scope will add the signal to its list of subscribers. When the signal is written, all of the current subscribers are notified.
+
+Tracking scopes created by `createEffect()` are cleared immediately before the body of the effect is re-run; this means that the list of subscriptions is rebuilt each time as a consequence of executing the effect body. Tracking scopes created in other ways do not have this behavior.
 
 ## Using Scopes and Roots - Differences from Solid
 
